@@ -1,0 +1,24 @@
+#include <stdio.h>
+
+struct Student {
+    char name[50];
+    int roll;
+    float marks;
+};
+
+// Function to update marks using a pointer
+void update(struct Student *s, float m) {
+    s->marks = m;
+}
+
+int main() {
+    struct Student s = {"Rahul", 101, 75.5};
+
+    printf("Before update: %.2f\n", s.marks);
+
+    update(&s, 95.0);
+
+    printf("After update: %.2f\n", s.marks);
+
+    return 0;
+}
